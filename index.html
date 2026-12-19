@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171426">
+<title>A Little About You — A Secret Investigation</title>
+<style>
+:root{--bg:#171426;--panel:#211d35;--panel2:#292440;--ink:#fff9f1;--muted:#b8b1ca;--pink:#ff83ad;--lilac:#b9a5ff;--mint:#9ee6cb;--line:rgba(255,255,255,.12);--shadow:0 24px 80px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(255,131,173,.15),transparent 34%),radial-gradient(ellipse at 88% 80%,rgba(185,165,255,.16),transparent 36%),var(--bg);overflow-x:hidden}
+button,input,textarea{font:inherit}button{cursor:pointer}.noise{position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+.shell{width:min(760px,calc(100% - 32px));margin:0 auto;padding:28px 0 50px;min-height:100vh;display:flex;flex-direction:column}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.brand{font-size:12px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);font-weight:800}.stamp{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--mint);font-size:10px;letter-spacing:.12em;font-weight:800}.screen{display:none;flex:1;animation:rise .45s ease}.screen.active{display:flex;flex-direction:column}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{margin:auto 0;max-width:690px}.eyebrow{color:var(--pink);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:900}.hero h1{font-family:Georgia,serif;font-size:clamp(48px,9vw,88px);line-height:.96;letter-spacing:-.055em;margin:18px 0}.hero h1 em{color:var(--pink);font-weight:400}.lead{color:var(--muted);font-size:clamp(15px,2.5vw,18px);line-height:1.7;max-width:570px}.dossier{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}.pill{border:1px solid var(--line);background:rgba(255,255,255,.045);padding:9px 12px;border-radius:99px;color:#ded8eb;font-size:12px}.btn{border:0;border-radius:14px;padding:15px 20px;background:var(--pink);color:#271629;font-weight:900;box-shadow:0 10px 28px rgba(255,131,173,.2);transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn.secondary{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}.tiny{font-size:12px;color:var(--muted);line-height:1.6}.privacy{margin-top:18px;display:flex;gap:9px;align-items:flex-start;max-width:560px}.privacy span:first-child{color:var(--mint)}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--muted);font-size:12px}.progress{height:5px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-bottom:28px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--lilac));border-radius:99px;transition:width .35s}
+.card{background:linear-gradient(145deg,rgba(41,36,64,.96),rgba(31,27,49,.96));border:1px solid var(--line);border-radius:26px;padding:clamp(22px,5vw,38px);box-shadow:var(--shadow);position:relative;overflow:hidden}.card:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(255,131,173,.1);border-radius:50%;right:-90px;top:-95px;pointer-events:none}.qno{color:var(--mint);font-size:11px;letter-spacing:.17em;font-weight:900;text-transform:uppercase}.card h2{font:clamp(28px,5.4vw,43px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:14px 0 10px}.hint{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 24px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{min-height:60px;text-align:left;padding:14px 15px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.035);color:var(--ink);display:flex;align-items:center;gap:11px;transition:.18s}.choice:hover{border-color:rgba(255,131,173,.6);background:rgba(255,131,173,.08)}.choice.selected{border-color:var(--pink);background:rgba(255,131,173,.14);box-shadow:inset 0 0 0 1px var(--pink)}.choice .emoji{font-size:20px}.choice .tick{margin-left:auto;color:var(--mint);opacity:0}.choice.selected .tick{opacity:1}.field{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.16);color:var(--ink);border-radius:15px;padding:15px;outline:none;resize:vertical;min-height:58px}.field:focus{border-color:var(--lilac);box-shadow:0 0 0 3px rgba(185,165,255,.12)}.field::placeholder{color:#89829d}.range-wrap{padding:12px 4px}.range-wrap input{width:100%;accent-color:var(--pink)}.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:9px}.range-value{text-align:center;font:42px Georgia,serif;color:var(--pink);margin:4px}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}.nav-right{display:flex;gap:9px}.nav button{padding:13px 17px}.error{color:#ffb2bd;font-size:12px;min-height:18px;margin-top:10px}.interlude{margin:auto 0;text-align:center;padding:34px 10px}.interlude .symbol{font-size:54px}.interlude h2{font:clamp(34px,7vw,54px) Georgia,serif;margin:18px 0 10px}.interlude p{color:var(--muted);line-height:1.7;max-width:520px;margin:0 auto 24px}.finish{text-align:center;margin:auto 0}.finish .seal{font-size:58px}.finish h2{font:clamp(42px,8vw,68px) Georgia,serif;margin:16px 0}.finish p{color:var(--muted);line-height:1.7;max-width:530px;margin:0 auto 25px}.foot{color:#827b94;font-size:10px;text-align:center;letter-spacing:.12em;margin-top:30px}.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;top:-20px;width:8px;height:13px;background:var(--pink);animation:fall 3.4s linear forwards}.confetti i:nth-child(3n){background:var(--lilac)}.confetti i:nth-child(4n){background:var(--mint)}@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.2}}
+@media(max-width:560px){.shell{padding-top:20px}.answers{grid-template-columns:1fr}.choice{min-height:54px}.top{margin-bottom:20px}.card{border-radius:21px}.nav{align-items:stretch}.nav button{flex:1}.nav-right{flex:1}.nav-right button{width:100%}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<main class="shell">
+  <header class="top"><div class="brand">✳ A LITTLE ABOUT YOU</div><div class="stamp">CLASSIFIED · FUN ONLY</div></header>
+
+  <section class="screen active" id="welcome">
+    <div class="hero">
+      <div class="eyebrow">A highly unofficial investigation</div>
+      <h1>A little<br>about <em>you.</em></h1>
+      <p class="lead">A tiny quiz. A suspicious number of questions. Absolutely no idea why we're asking. 👀</p>
+      <div class="dossier"><span class="pill">🕵️ 40 questions</span><span class="pill">☕ Zero wrong answers</span><span class="pill">🎁 Classified purpose</span></div>
+      <button class="btn" id="startBtn">Begin the investigation <span aria-hidden="true">→</span></button>
+      <div class="privacy tiny"><span>✦</span><span>Your answers are sent privately to the investigator when you finish. No gift spoilers will appear here. Be honest. The walls have ears. (Not really.)</span></div>
+    </div>
+  </section>
+
+  <section class="screen" id="quiz">
+    <div class="quiz-head"><span id="sectionName">THE BASICS</span><span id="counter">01 / 40</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div class="card">
+      <div class="qno" id="qno">CASE FILE 01</div>
+      <h2 id="question"></h2>
+      <p class="hint" id="hint"></p>
+      <div id="answerArea"></div>
+      <div class="error" id="error" aria-live="polite"></div>
+    </div>
+    <div class="nav">
+      <button class="btn secondary" id="backBtn">← Back</button>
+      <div class="nav-right"><button class="btn" id="nextBtn">Continue →</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="interlude">
+    <div class="interlude"><div class="symbol" id="interludeIcon">🕵️</div><div class="eyebrow">Investigation update</div><h2 id="interludeTitle">Interesting...</h2><p id="interludeText"></p><button class="btn" id="interludeBtn">I'm ready →</button></div>
+  </section>
+
+  <section class="screen" id="done">
+    <div class="finish"><div class="seal">🗝️✨</div><div class="eyebrow">Case file sealed</div><h2>That's a wrap.</h2><p>Your answers have been sent to the investigation department. Your work here is done. Go forth, be mysterious, and accept absolutely no further questions. 💅</p><div class="dossier" style="justify-content:center"><span class="pill">✔ Evidence submitted</span><span class="pill">🔒 Mission classified</span></div><p class="tiny" id="submitStatus" aria-live="polite"></p></div>
+  </section>
+  <footer class="foot">A LITTLE ABOUT YOU · CONFIDENTIAL-ish · EST. THIS VERY MOMENT</footer>
+</main>
+<div class="confetti" id="confetti"></div>
+<script>
+/*
+  SETUP BEFORE SHARING:
+  1. Create a free form at https://formspree.io/
+  2. Copy your form endpoint, e.g. https://formspree.io/f/xxxxxxxx
+  3. Replace the value below. Do not put your email address here.
+*/
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xgayajyk";
+
+const questions = [
+ {section:"THE BASICS",type:"text",q:"First things first... what should we call you?",hint:"Nickname, full name, secret agent alias. All accepted.",placeholder:"Your name / nickname"},
+ {section:"THE BASICS",type:"single",q:"Pick the vibe that feels most like you.",hint:"Choose the one that feels closest. No personality test will be generated. Probably.",opts:["Classy and elegant","Cute and bubbly","Minimalist and effortlessly cool","Bold and confident","Soft and romantic","Quirky and unpredictable","A little bit of everything","Other (please specify)"]},
+ {section:"THE BASICS",type:"multi",q:"A perfect free day usually involves...",hint:"Choose as many as you like.",opts:["Shopping till I drop","Sleeping with absolutely no guilt","Watching movies or series","Exploring a new place","Good food and good company","Self-care and pampering","Staying home in my comfort zone","Spending time with friends or family","A spontaneous adventure","Other (please specify)"]},
+ {section:"THE BASICS",type:"single",q:"Spontaneous plan or carefully planned itinerary?",hint:"Choose your natural habitat.",opts:["Spontaneous! Let's see where the day takes us.","Plan every little detail.","A rough plan with room for surprises.","Depends on the occasion and company."]},
+ {section:"THE PERSONAL AUDIT",type:"multi",q:"Which colours are permanently welcome in your world?",hint:"Select all the colours you love wearing or surrounding yourself with.",opts:["Black, white and grey","Beige, cream and earthy tones","Baby pink and blush","Red, maroon and wine","Blue and navy","Purple and lavender","Green and olive","Yellow, orange and warm tones","Pastels in general","Bright and vibrant colours","Metallic shades: gold, silver, rose gold","Other (please specify)"]},
+ {section:"THE PERSONAL AUDIT",type:"multi",q:"How would you describe your overall style?",hint:"Pick every style that feels like you. You contain multitudes.",opts:["Casual and comfortable","Formal and sophisticated","Elegant and classy","Minimal and understated","Feminine and graceful","Trendy and fashionable","Traditional or ethnic","Streetwear and sporty","Experimental — I love trying new looks","My style changes with my mood","Other (please specify)"]},
+ {section:"THE PERSONAL AUDIT",type:"multi",q:"What's your preferred clothing fit?",hint:"Different outfits, different moods — select all that apply.",opts:["Slim fit","Regular fit","Relaxed fit","Oversized","Body-hugging","Flowy and loose","Depends on the outfit","No particular preference"]},
+ {section:"THE PERSONAL AUDIT",type:"multi",q:"What makes an outfit an instant YES for you?",hint:"Choose all the things that make you love an outfit.",opts:["Beautiful design and overall appearance","Perfect fit and flattering silhouette","Comfortable fabric and feel","Elegant and classy look","Trendy and fashionable design","Versatility — something I can wear on multiple occasions","Unique details that make it stand out","Quality and durability","Other (please specify)"]},
+ {section:"THE PERSONAL AUDIT",type:"multi",q:"What kind of footwear has your heart?",hint:"Select all the styles you'd happily wear.",opts:["Sneakers","Flats","Sandals","Heels","Boots","Loafers","Traditional footwear / juttis","Slides / slippers","Comfort over everything","Other (please specify)"]},
+ {section:"THE PERSONAL AUDIT",type:"multi",q:"What's your jewellery and accessory personality?",hint:"What would you actually enjoy wearing? Select all that apply.",opts:["Small, minimal earrings","Statement earrings","Hoops","Studs","Delicate necklaces","Statement necklaces","Bracelets and bangles","Rings","Watches","Hair accessories","Bags and handbags","Sunglasses","I prefer minimal or no accessories","Other (please specify)"]},
+ {section:"THE PERSONAL AUDIT",type:"multi",q:"How would you describe your perfume preferences?",hint:"Choose the fragrance families or strengths you tend to enjoy.",opts:["Floral and feminine","Sweet and vanilla-like","Fresh and citrusy","Fruity","Woody and musky","Soft and powdery","Aquatic and clean","Strong and long-lasting fragrances","Light and subtle fragrances","I don't really use perfumes","I have a favourite perfume already","Other (please specify)"],followup:"Any favourite perfume or brand? (Optional)",followupPlaceholder:"Name a perfume or brand you love..."},
+ {section:"THE PERSONAL AUDIT",type:"text",q:"Any colours, styles, patterns or accessories you absolutely cannot stand?",hint:"This is a safe space. We are not here to judge your fashion enemies.",placeholder:"Anything that makes you say, 'Please don't make me wear that!'"},
+ {section:"THE PERSONAL AUDIT",type:"multi",q:"What do you actually enjoy receiving or buying?",hint:"Select every category that makes you happy.",opts:["Clothes and outfits","Shoes and footwear","Earrings, necklaces and jewellery","Bags and handbags","Watches","Perfumes and beauty products","Skincare and self-care products","Tech and gadgets","Books and stationery","Personalised or handmade gifts","Experiences and outings","Home décor and lifestyle items","Other (please specify)"]},
+ {section:"THE INTEREST FILE",type:"multi",q:"Which of these could happily steal hours of your time?",hint:"Hobbies, interests, rabbit holes — all count.",opts:["Shopping and fashion","Movies and series","Music and concerts","Reading books","Travelling and exploring","Cooking and baking","Art, crafts and creativity","Gaming","Beauty, skincare and makeup","Photography","Fitness, sports or dance","Social media and content creation","Other (please specify)"]},
+ {section:"THE INTEREST FILE",type:"text",q:"What's something you can talk about for HOURS?",hint:"A celebrity, a hobby, a niche obsession, a very specific topic...",placeholder:"Tell us what lights you up."},
+ {section:"THE INTEREST FILE",type:"multi",q:"Choose your entertainment comfort zone.",hint:"Pick all that apply.",opts:["Romantic comedies","Romance and drama","Comedy","Thriller and mystery","Horror","Action and adventure","Fantasy and science fiction","Anime and animation","Documentaries and true crime","Reality shows","Music and podcasts","Books and novels","Other (please specify)"]},
+ {section:"THE INTEREST FILE",type:"text",q:"Any favourite artists, singers, authors, shows, movies or fictional characters?",hint:"The more clues, the better. We love a reference.",placeholder:"Drop names, titles, fandoms..."},
+ {section:"THE LIFESTYLE INVESTIGATION",type:"single",q:"What's your relationship with shopping?",hint:"Be honest. The shopping cart is listening.",opts:["Shopping is my therapy.","I love it, but only when I find good deals.","I shop when I need something.","I browse more than I buy.","I prefer online shopping.","I prefer visiting stores.","I avoid shopping unless absolutely necessary."]},
+ {section:"THE LIFESTYLE INVESTIGATION",type:"multi",q:"What's your biggest weakness when shopping?",hint:"Select all the things that tempt you.",opts:["Pretty clothes and outfits","Shoes and sneakers","Earrings and jewellery","Bags and handbags","Perfumes","Skincare and makeup","Gadgets and technology","Cute stationery","Home décor","Discounts and irresistible deals","Things I don't need but somehow convince myself I do","Other (please specify)"]},
+ {section:"THE LIFESTYLE INVESTIGATION",type:"multi",q:"Your ideal self-care day includes...",hint:"Choose your dream reset day.",opts:["A relaxing spa or massage","Skincare and beauty treatments","Haircare or salon visit","Shopping and a little retail therapy","Sleeping and doing absolutely nothing","Favourite food and desserts","Watching movies or series","A peaceful day alone","Spending time with loved ones","Other (please specify)"]},
+ {section:"THE LIFESTYLE INVESTIGATION",type:"single",q:"How would you describe your social personality?",hint:"Choose the description that sounds most like you.",opts:["The social butterfly — always ready to go out.","The introvert — home is my happy place.","The selective extrovert — depends on the people.","The planner — I organise everyone's plans.","The spontaneous one — always up for something.","The quiet observer — I enjoy the company without being the centre of attention.","A mixture of everything."]},
+ {section:"THE LITTLE LUXURIES",type:"multi",q:"Your favourite kind of treat-yourself purchase?",hint:"The little things that make an ordinary day better.",opts:["A beautiful outfit","A new pair of shoes","Jewellery or accessories","A handbag","A perfume","Skincare or makeup","A new gadget","Books or stationery","Food and desserts","A holiday or experience","Other (please specify)"]},
+ {section:"THE LITTLE LUXURIES",type:"single",q:"Pick your ideal outing.",hint:"Imagine you have a completely free day.",opts:["Shopping and café hopping","Fancy dinner date","Movie and popcorn","Beach or sunset outing","Adventure or outdoor activity","Spa or relaxation day","Road trip or weekend getaway","Concert or live event","A cosy day with close friends","Something completely unexpected!"]},
+ {section:"THE LITTLE LUXURIES",type:"text",q:"Favourite foods, snacks, desserts or drinks?",hint:"Include the oddly specific ones. We respect the cravings.",placeholder:"Favourite cuisine, chocolate, coffee order, dessert..."},
+ {section:"THE LITTLE LUXURIES",type:"text",q:"Any food or drink deal-breakers?",hint:"Share allergies, dislikes or dietary preferences only if you're comfortable.",placeholder:"Anything you avoid, dislike or absolutely won't eat or drink..."},
+ {section:"THE BRAND TRAIL",type:"text",q:"Any favourite brands or stores?",hint:"Clothing, footwear, jewellery, bags, perfumes, beauty, electronics — anything!",placeholder:"Brands you love, browse often, or wish to try..."},
+ {section:"THE BRAND TRAIL",type:"multi",q:"Which tech would genuinely excite you?",hint:"Think useful tech treats, not just the latest shiny thing.",opts:["Wireless earbuds","Over-ear headphones","Smartwatch or fitness band","Smartphone accessories","Power bank or charging accessories","Bluetooth speaker","Tablet or e-reader","Camera or photography accessories","Laptop or computer accessories","Smart home gadgets","I'm not particularly interested in tech gifts","Other (please specify)"]},
+ {section:"THE BRAND TRAIL",type:"text",q:"Any gadgets, devices or accessories you already own and love?",hint:"Helps avoid accidental duplicates. Sneaky, but useful.",placeholder:"Device names, models, colours, etc."},
+ {section:"THE WISHLIST",type:"text",q:"What's been sitting on your wishlist for ages, or something you've wanted but keep postponing buying?",hint:"This could be the clue we've been waiting for. 👀",placeholder:"A specific item, brand, model, experience — be as specific as you like..."},
+ {section:"THE WISHLIST",type:"single",q:"How do you feel about surprise gifts?",hint:"From 'please just ask me' to 'I live for the plot'.",opts:["LOVE them. Surprise me!","I enjoy surprises, as long as they're thoughtful.","I prefer dropping hints beforehand.","I'd rather choose my own gift.","Depends on the gift."]},
+ {section:"THE WISHLIST",type:"single",q:"Which matters most when choosing a gift?",hint:"Pick your top priority.",opts:["Something practical that I'll use regularly.","Something beautiful and aesthetic.","Something luxurious and special.","Something personalised and meaningful.","Something I've wanted for a long time.","Something that creates a memorable experience.","The thought and effort behind it matter most."]},
+ {section:"THE WISHLIST",type:"text",q:"What gifts are usually NOT your thing? Anything you never want as a gift or already have too much of?",hint:"This is important intelligence. Be honest; nobody gets offended.",placeholder:"No candles. No more mugs. No glitter. Your rules..."},
+ {section:"THE WISHLIST",type:"single",q:"Would you rather receive one special gift or a few little surprises?",hint:"There is no wrong answer. Except maybe a box of raisins.",opts:["One thoughtful, memorable gift","A bundle of small surprises","A mix of one main gift + little extras","An experience / day planned for me","No preference — surprise me!"]},
+ {section:"THE WISHLIST",type:"text",q:"Anything else we should know about your likes, dislikes or current obsessions?",hint:"Last chance to leave a clue. Anything goes.",placeholder:"The secret bonus round. Tell us anything..."},
+ {section:"THE BIRTHDAY INTERROGATION",type:"text",q:"If your birthday were a movie, what would its title be?",hint:"Give your birthday movie a dramatic, funny or ridiculously iconic title!",placeholder:"A title worthy of the big screen..."},
+ {section:"THE BIRTHDAY INTERROGATION",type:"multi",q:"Your dream birthday celebration would look like...",hint:"Select the celebration styles and settings you'd genuinely enjoy.",opts:["A fancy dinner with close friends","A big party with music and dancing","A weekend getaway","A beach or outdoor celebration","A cosy celebration at home","A surprise party","A luxurious hotel or resort experience","An adventure-filled day","A shopping and pampering day","Something intimate and meaningful","Other (please specify)"]},
+ {section:"THE BIRTHDAY INTERROGATION",type:"multi",max:3,q:"If you could make three birthday wishes, what would they be?",hint:"Choose up to THREE. The birthday department is accepting ambitious requests.",opts:["A dream vacation","A shopping spree","My dream gadget or tech upgrade","A wardrobe makeover","A special experience or adventure","A perfect celebration with my favourite people","Something meaningful and sentimental","Unlimited food and desserts!","A little bit of everything"]},
+ {section:"THE BIRTHDAY INTERROGATION",type:"multi",q:"Birthday outfit situation? What would you love to wear?",hint:"Select all the looks you'd be excited to wear.",opts:["Elegant dress or gown","Cute and classy one-piece","Formal or blazer-style outfit","Traditional or ethnic wear","Saree","Co-ord set","Jeans and a stylish top","Something sparkly or glamorous","Comfortable casual outfit","No preference — depends on the celebration","Other (please specify)"]},
+ {section:"THE BIRTHDAY INTERROGATION",type:"composite",q:"What's your cake personality, and which birthday activities would you actually enjoy?",hint:"Two quick clues: first dessert, then birthday fun.",parts:[{key:"cake",label:"Part A — Cake personality",type:"multi",opts:["Chocolate overload","Red velvet","Black forest","Vanilla or fresh cream","Butterscotch","Fruit cake","Cheesecake","Minimal and aesthetic cake","Customised theme cake","Cupcakes or another dessert","Not much of a cake person","Other (please specify)"]},{key:"activities",label:"Part B — Birthday activities",type:"multi",opts:["Dancing and music","Games and fun challenges","Karaoke","Photoshoot","Shopping","Dinner and food hopping","Movie night","Adventure activities","Spa and relaxation","Just relaxing with my favourite people","Other (please specify)"]}]},
+ {section:"THE BIRTHDAY INTERROGATION",type:"composite",q:"How much birthday attention can you handle, and what would genuinely make you emotional on your birthday?",hint:"One quick choice, followed by one heartfelt clue.",parts:[{key:"attention",label:"Part A — Attention level",type:"single",opts:["Give me ALL the attention. It's my day!","A little attention and lots of love.","Keep it intimate with my favourite people.","Please don't make a huge fuss.","I'd rather celebrate quietly."]},{key:"heartfelt",label:"Part B — The emotional clue",type:"text",placeholder:"A thoughtful gesture, a heartfelt letter, a meaningful surprise, having everyone together... what would genuinely touch your heart?"}]}
+];
+
+const interludes = {
+  4:{icon:"🎨",title:"Style clues collected.",text:"Colours, fits and personal style are officially in the case file."},
+  13:{icon:"🔍",title:"The plot thickens.",text:"Interests, obsessions and comfort favourites — duly investigated."},
+  17:{icon:"☕",title:"Lifestyle clues logged.",text:"We are learning what makes an ordinary day a good day."},
+  21:{icon:"✨",title:"Little luxuries secured.",text:"Treats, outings and favourite things. The imaginary shopping cart is growing."},
+  25:{icon:"📡",title:"Signal received.",text:"Brands, tech and gadgets — now we're getting somewhere."},
+  28:{icon:"🗝️",title:"Wishlist intelligence acquired.",text:"The gift department is taking very serious notes."},
+  34:{icon:"🎈",title:"Birthday mode: activated.",text:"Final case file: the celebration, the wishes and the cake."}
+};
+
+let current=0, answers={};
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+function readChoiceGroup(container, type, max){
+ const selected=[...container.querySelectorAll('.choice.selected')].map(x=>x.dataset.value);
+ const otherInput=container.querySelector('.other-input');
+ const otherText=otherInput?otherInput.value.trim():'';
+ if(otherText){const idx=selected.findIndex(v=>v.startsWith('Other'));if(idx>=0)selected[idx]='Other: '+otherText;}
+ return type==='single'?(selected[0]||''):selected;
+}
+function renderChoiceGroup(host, part, saved){
+ const prior=Array.isArray(saved)?saved:(saved?[saved]:[]);
+ const grid=document.createElement('div');grid.className='answers';
+ part.opts.forEach((opt,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='choice';b.dataset.value=opt;
+  const match=prior.some(v=>v===opt||v.startsWith('Other:'))&&opt.startsWith('Other');
+  const isSelected=prior.includes(opt)||match;
+  b.classList.toggle('selected',isSelected);
+  b.innerHTML='<span class="emoji">✳</span><span></span><span class="tick">✓</span>';
+  b.querySelector('span:nth-child(2)').textContent=opt;
+  b.addEventListener('click',()=>{
+   if(part.type==='multi'){
+    const count=grid.querySelectorAll('.choice.selected').length;
+    if(!b.classList.contains('selected')&&part.max&&count>=part.max){const err=$('error');err.textContent='Choose up to '+part.max+' options for this question.';return;}
+    b.classList.toggle('selected');
+   }else{grid.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');}
+   $('error').textContent='';
+   updateOther();
+  });
+  grid.append(b);
+ });
+ host.append(grid);
+ const priorOther=prior.find(v=>v.startsWith('Other:'));
+ const otherWrap=document.createElement('div');otherWrap.className='other-wrap';otherWrap.style.marginTop='10px';
+ const other=document.createElement('input');other.type='text';other.className='field other-input';other.placeholder='Tell us what you mean...';other.maxLength=300;other.value=priorOther?priorOther.slice(6):'';
+ otherWrap.append(other);host.append(otherWrap);
+ function updateOther(){const chosen=[...grid.querySelectorAll('.choice.selected')].some(x=>x.dataset.value.startsWith('Other'));otherWrap.style.display=chosen?'block':'none';if(!chosen)other.value='';}
+ other.addEventListener('input',()=>$('error').textContent='');
+ updateOther();
+ return {grid,otherWrap,other};
+}
+function selectedValues(){
+ const q=questions[current];
+ if(q.type==='text')return $('textAnswer').value.trim();
+ if(q.type==='multi'||q.type==='single')return readChoiceGroup($('answerArea'),q.type,q.max);
+ if(q.type==='composite'){
+  const result={};q.parts.forEach(part=>{const host=$('part-'+part.key);result[part.key]=part.type==='text'?host.querySelector('textarea').value.trim():readChoiceGroup(host,part.type,part.max);});return result;
+ }
+ return '';
+}
+function render(){
+ const q=questions[current];$('sectionName').textContent=q.section;$('counter').textContent=String(current+1).padStart(2,'0')+' / '+questions.length;
+ $('qno').textContent='CASE FILE '+String(current+1).padStart(2,'0');$('question').textContent=q.q;$('hint').textContent=q.hint;$('error').textContent='';
+ $('progressFill').style.width=((current+1)/questions.length*100)+'%';$('backBtn').style.visibility=current===0?'hidden':'visible';$('nextBtn').textContent=current===questions.length-1?'Seal the case ✓':'Continue →';
+ const area=$('answerArea');area.innerHTML='';const prior=answers[current];
+ if(q.type==='text'){
+  const t=document.createElement('textarea');t.id='textAnswer';t.className='field';t.rows=3;t.maxLength=1000;t.placeholder=q.placeholder||'Type your answer...';t.value=prior||'';area.append(t);
+ }else if(q.type==='multi'||q.type==='single'){
+  renderChoiceGroup(area,q,prior);
+  if(q.followup){const f=document.createElement('input');f.type='text';f.className='field followup-input';f.style.marginTop='12px';f.placeholder=q.followup;f.maxLength=300;const note=Array.isArray(prior)?prior.find(v=>v.startsWith('Favourite perfume/brand: ')):'';f.value=note?note.slice('Favourite perfume/brand: '.length):'';area.append(f);}
+ }else if(q.type==='composite'){
+  q.parts.forEach((part,index)=>{
+   const group=document.createElement('div');group.id='part-'+part.key;group.style.marginTop=index?'24px':'0';
+   const label=document.createElement('div');label.style.cssText='font-weight:800;color:var(--mint);margin:0 0 12px;font-size:13px;letter-spacing:.04em';label.textContent=part.label;group.append(label);
+   const saved=prior&&prior[part.key];
+   if(part.type==='text'){const t=document.createElement('textarea');t.className='field';t.rows=3;t.maxLength=1000;t.placeholder=part.placeholder||'Type your answer...';t.value=saved||'';group.append(t);}
+   else renderChoiceGroup(group,part,saved);
+   area.append(group);
+  });
+ }
+ show('quiz');
+}
+function saveCurrent(){
+ const q=questions[current];let value=selectedValues();
+ if(q.followup&&Array.isArray(value)){const note=document.querySelector('.followup-input')?.value.trim()||'';if(note)value.push('Favourite perfume/brand: '+note);}
+ answers[current]=value;
+}
+function hasAnswer(q,a){
+ if(q.type==='text')return !!a;
+ if(q.type==='multi')return Array.isArray(a)&&a.length>0;
+ if(q.type==='single')return !!a;
+ if(q.type==='composite')return q.parts.every(p=>{const v=a&&a[p.key];return p.type==='text'?!!v:(p.type==='multi'?Array.isArray(v)&&v.length>0:!!v);});
+ return false;
+}
+function next(){
+ saveCurrent();const q=questions[current],a=answers[current];
+ if(!hasAnswer(q,a)){$('error').textContent='A tiny answer, please. The investigators are waiting. 👀';return;}
+ if(q.type==='composite'){
+  for(const part of q.parts){if(part.type==='multi'&&part.max&&a[part.key].length>part.max){$('error').textContent='Choose up to '+part.max+' options for '+part.label+'.';return;}}
+ }
+ if(current===questions.length-1){submitAnswers();return;}
+ current++;
+ if(interludes[current]){const x=interludes[current];$('interludeIcon').textContent=x.icon;$('interludeTitle').textContent=x.title;$('interludeText').textContent=x.text;show('interlude');}
+ else render();
+}
+function back(){if(current===0)return;saveCurrent();current--;render();}
+function celebrate(){const box=$("confetti");for(let i=0;i<48;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.animationDelay=Math.random()*.9+"s";p.style.transform="rotate("+Math.random()*180+"deg)";box.append(p);}setTimeout(()=>box.innerHTML="",4500);}
+async function submitAnswers(){
+ $("nextBtn").disabled=true;$("nextBtn").textContent="Sending securely…";
+ const payload={form_title:"A Little About You — Secret Gift Discovery",submitted_at:new Date().toISOString(),answers:questions.map((q,i)=>({question:q.q,section:q.section,answer:answers[i]}))};
+ try{
+  if(!FORMSPREE_ENDPOINT.startsWith("https://formspree.io/f/"))throw new Error("The response form has not been connected yet.");
+  const response=await fetch(FORMSPREE_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
+  if(!response.ok)throw new Error("The response service returned an error. Please try again.");
+  $("submitStatus").textContent="Your answers were submitted successfully.";
+  show("done");celebrate();
+ }catch(err){
+  $("nextBtn").disabled=false;$("nextBtn").textContent="Try submission again ↻";
+  $("error").textContent=err.message+" Your answers are still on this page — please try again.";
+ }
+}
+$("startBtn").addEventListener("click",()=>{current=0;render();});
+$("nextBtn").addEventListener("click",next);$("backBtn").addEventListener("click",back);
+$("interludeBtn").addEventListener("click",render);
+</script>
+</body>
+</html>
